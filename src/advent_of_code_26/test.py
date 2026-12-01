@@ -31,6 +31,6 @@ def test_day_1():
 43
 76"""
     parsed_test_inp = day_01.input_parser(test_inp)
-    sol = day_01.solve_1(parsed_test_inp)
+    sol = day_01.solve(parsed_test_inp)
     assert sol[0] == 186276
     assert sol[1] == 193050

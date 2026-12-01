@@ -4,7 +4,7 @@ def input_parser(inp: str) -> list[int]:
     return int_split_inp
 
 
-def solve_1(inp: list[int]):
+def solve(inp: list[int]):
     cnt = {}
     for i in inp:
         cnt[i] = cnt.get(i, 0) + 1
@@ -22,5 +22,5 @@ if __name__ == "__main__":
     res = get_daily_input(1)
     inp = res.text
     parsed_inp = input_parser(inp)
-    sol = solve_1(parsed_inp)
+    sol = solve(parsed_inp)
     print(sol)
