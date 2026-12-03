@@ -34,3 +34,16 @@ def test_day_1():
     sol = day_01.solve(parsed_test_inp)
     assert sol[0] == 186276
     assert sol[1] == 193050
+
+
+def test_day_2():
+    from .days import day_02
+
+    assert day_02.solve_1("obbvb") == 16
+    assert day_02.solve_1("roygbv") == 11
+    assert day_02.solve_1("vbgyor") == 30
+    assert day_02.solve_1("vvvvvv") == 35
+
+    assert day_02.solve_2("vrvbvg") == 33
+    assert day_02.solve_2("groovyyoyo") == 55
+    assert day_02.solve_2("roygbvroygbvroygbv") == 103

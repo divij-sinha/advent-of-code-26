@@ -4,7 +4,7 @@ def input_parser(inp: str) -> list[int]:
     return int_split_inp
 
 
-def solve(inp: list[int]):
+def solve(inp: list[int]) -> tuple[int]:
     cnt = {}
     for i in inp:
         cnt[i] = cnt.get(i, 0) + 1
