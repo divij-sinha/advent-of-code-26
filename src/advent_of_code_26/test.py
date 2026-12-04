@@ -122,3 +122,15 @@ def test_day_3():
 #######""")[1]
         == 196
     )
+
+
+def test_day_4():
+    from .days import day_04
+
+    assert day_04.solve_1("???") == 1
+    assert day_04.solve_1("??b?????") == 1
+    assert day_04.solve_1("?rv") == 2
+    assert day_04.solve_1("rgbrgbrgbr") == 3
+    assert day_04.solve_1("??bg?v??") == 4
+    assert day_04.solve_1("o??v???y") == 5
+    assert day_04.solve_1("?oob?v") == 5
