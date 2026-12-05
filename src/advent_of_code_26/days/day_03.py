@@ -14,24 +14,25 @@ def solve(inp: str) -> tuple[int]:
     rot_square_cnt = 0
     for i in range(n_row):
         for j in range(n_col):
-            for k in range(1, min(n_row - i, n_col - j)):
-                if 4 == np.sum(
-                    cur_map[[i, i, i + k, i + k], [j, j + k, j, j + k]]
-                ):
-                    square_cnt += 1
-                for l in range(1, n_row):
-                    if (
-                        i + k + l < n_row
-                        and j - l >= 0
-                        and 4
-                        == np.sum(
-                            cur_map[
-                                [i, i + l, i + k, i + k + l],
-                                [j, j + k, j - l, j + k - l],
-                            ]
-                        )
+            if cur_map[i, j] == 1:
+                for k in range(1, min(n_row - i, n_col - j)):
+                    if 4 == np.sum(
+                        cur_map[[i, i, i + k, i + k], [j, j + k, j, j + k]]
                     ):
-                        rot_square_cnt += 1
+                        square_cnt += 1
+                    for l in range(1, n_row):
+                        if (
+                            i + k + l < n_row
+                            and j - l >= 0
+                            and 4
+                            == np.sum(
+                                cur_map[
+                                    [i, i + l, i + k, i + k + l],
+                                    [j, j + k, j - l, j + k - l],
+                                ]
+                            )
+                        ):
+                            rot_square_cnt += 1
 
     return square_cnt, square_cnt + rot_square_cnt
 
