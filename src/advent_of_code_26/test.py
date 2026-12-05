@@ -134,3 +134,17 @@ def test_day_4():
     assert day_04.solve_1("??bg?v??") == 4
     assert day_04.solve_1("o??v???y") == 5
     assert day_04.solve_1("?oob?v") == 5
+
+
+def test_day_5():
+    from .days import day_05
+
+    assert day_05.single_solve(0, "[9]") == 9
+    assert day_05.single_solve(9, "[/2]") == 4
+    assert day_05.single_solve(123, "[oct]") == 173
+
+    full_inst = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+
+    assert day_05.solve_1(full_inst) == 4268
+    assert day_05.solve_recur("[*2]", start_val=1, seen=None) == 16382
+    assert day_05.solve_recur(full_inst, seen=None) == 35332647

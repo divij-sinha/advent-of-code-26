@@ -2,7 +2,7 @@ import math
 import re
 
 
-def solve_1(inp: str) -> tuple[int]:
+def solve_1(inp: str) -> int:
     inp = inp.strip()
     inp_lines = inp.splitlines()
 
@@ -17,12 +17,12 @@ def solve_1(inp: str) -> tuple[int]:
     return total_cnt
 
 
-def solve_2(inp: str) -> tuple[int]:
+def solve_2(inp: str) -> int:
     new_inp = "".join([_.strip() for _ in inp.strip().splitlines()])
     return count_line(new_inp)
 
 
-def count_line(inp: str):
+def count_line(inp: str) -> int:
     trim_line = trim_seg(inp)
     og_trim_line = trim_line
     for j in range(1, len(trim_line)):
