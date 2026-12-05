@@ -145,6 +145,6 @@ def test_day_5():
 
     full_inst = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 
-    assert day_05.solve_1(full_inst) == 4268
-    assert day_05.solve_recur("[*2]", start_val=1, seen=None) == 16382
-    assert day_05.solve_recur(full_inst, seen=None) == 35332647
+    assert day_05.solve_1(full_inst.split()) == 4268
+    assert day_05.solve_recur(["[*2]"], start_val=1, seen=None) == 16382
+    assert day_05.solve_recur(full_inst.strip().split(), seen=None) == 35332647

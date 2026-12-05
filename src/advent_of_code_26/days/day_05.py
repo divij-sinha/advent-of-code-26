@@ -30,9 +30,7 @@ def single_solve(start_num: int, inst: str) -> int:
         return append_num(start_num, inst)
 
 
-def solve_1(inp: str) -> int:
-    inp = inp.strip()
-    insts = inp.split()
+def solve_1(insts: list[str]) -> int:
     total_cnt = 0
     seen = set()
     for i in insts:
@@ -54,32 +52,22 @@ def solve_1(inp: str) -> int:
     return total_cnt
 
 
-def solve_recur(
-    inp: str, seen: set | None, start_val: int = 0, total_cnt: int = 0
-) -> int:
-    inp = inp.strip()
-    insts = inp.split()
+def solve_recur(insts: list[str], seen: set | None, start_val: int = 0) -> int:
     total_cnt = 0
     if seen is None:
         seen = set()
     future_res = set()
     for i in insts:
         res_1 = single_solve(start_val, i)
-        if res_1 > 9999:
-            res_1 = start_val
-            continue
-        if res_1 in seen:
+        if res_1 > 9999 or res_1 in seen:
             continue
         else:
             total_cnt += res_1
-            if res_1 not in seen:
-                future_res.add(res_1)
+            future_res.add(res_1)
             seen.add(res_1)
 
     for res in future_res:
-        total_cnt += solve_recur(
-            inp, seen=seen, start_val=res, total_cnt=total_cnt
-        )
+        total_cnt += solve_recur(insts, seen=seen, start_val=res)
 
     return total_cnt
 
@@ -89,7 +77,9 @@ if __name__ == "__main__":
 
     res = get_daily_input(5)
     inp = res.text
-    sol = solve_1(inp)
+    inp = inp.strip()
+    insts = inp.split()
+    sol = solve_1(insts)
     print(sol)
-    sol = solve_recur(inp=inp, seen=None)
+    sol = solve_recur(insts, seen=None)
     print(sol)
