@@ -1,4 +1,9 @@
+import os
+
+import dotenv
 import httpx
+
+dotenv.load_dotenv()
 
 
 def get_daily_input(day: int):
@@ -9,7 +14,7 @@ def get_daily_input(day: int):
         "accept-encoding": "gzip, deflate, br, zstd",
         "accept-language": "en-US,en;q=0.9",
         "cache-control": "no-cache",
-        "cookie": "REDACTED",
+        "cookie": os.getenv("COOKIE_STR"),
     }
     url = f"https://adventofcode.com/2026/day/{day}/input"
     print(url)
