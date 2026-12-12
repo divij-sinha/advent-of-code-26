@@ -148,3 +148,32 @@ def test_day_5():
     assert day_05.solve_1(full_inst.split()) == 4268
     assert day_05.solve_recur(["[*2]"], start_val=1, seen=None) == 16382
     assert day_05.solve_recur(full_inst.strip().split(), seen=None) == 35332647
+
+
+def test_day_6():
+    from .days import day_06
+
+    inp = """7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3"""
+
+    assert day_06.solve_1(inp) == 6
+
+
+def test_day_7():
+    from .days import day_07
+
+    inp = """A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B"""
+
+    assert day_07.solve_1(inp) == (10185, 13797)
